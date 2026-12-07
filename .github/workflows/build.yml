@@ -23,6 +23,16 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build Debug APK
+              - name: Auto fix XML
+        run: |
+          python3 -c '
+          import glob
+          bad = "http://" + "android.com\""
+          good = "http://" + "schemas.android" + ".com/apk/res/android\""
+          for p in glob.glob("app/src/main/**/*.xml", recursive=True):
+              t = open(p).read().replace(bad, good)
+              open(p, "w").write(t)
+          '
         run: gradle assembleDebug
 
       - name: Upload APK
