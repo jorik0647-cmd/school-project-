@@ -52,28 +52,22 @@
             android:id="@+id/tv_timer"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="#1FFFFFFF"
+            android:background="#26FFFFFF"
             android:paddingLeft="12dp"
             android:paddingTop="6dp"
             android:paddingRight="12dp"
             android:paddingBottom="6dp"
-            android:text="01:45"
+            android:text="01:30"
             android:textColor="#FFFFFF"
             android:textSize="20sp"
             android:textStyle="bold" />
     </LinearLayout>
 
     <TextView
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_marginTop="10dp"
-        android:layout_marginBottom="8dp"
-        android:background="#22FFFFFF" />
-
-    <TextView
         android:id="@+id/tv_next_label"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
         android:text="ДАЛЕЕ ПО РАСПИСАНИЮ"
         android:textColor="#71717A"
         android:textSize="10sp"
@@ -85,7 +79,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:lineSpacingExtra="4dp"
-        android:text="2. Русский язык • 13:45 (каб. 1)\n3. Информатика • 14:40 (каб. 1)\n4. Литература • 15:35 (каб. 1)"
+        android:text="2. Русский язык • 13:45 (каб. 1)"
         android:textColor="#E4E4E7"
         android:textSize="13sp" />
 </LinearLayout>
