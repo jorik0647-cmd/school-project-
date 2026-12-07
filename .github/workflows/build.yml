@@ -25,11 +25,11 @@ jobs:
       - name: Auto fix XML
         run: |
           python3 -c '
-          import glob
-          bad = "http://" + "android.com\""
-          good = "http://" + "schemas.android" + ".com/apk/res/android\""
+          import glob, re
+          good = "xmlns:android=\"http://schemas.android.com/apk/res/android\""
           for p in glob.glob("app/src/main/**/*.xml", recursive=True):
-              t = open(p).read().replace(bad, good)
+              t = open(p).read()
+              t = re.sub(r"xmlns:android=\"[^\"]*\"", good, t)
               open(p, "w").write(t)
           '
 
