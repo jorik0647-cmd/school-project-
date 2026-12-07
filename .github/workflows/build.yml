@@ -22,8 +22,7 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Build Debug APK
-              - name: Auto fix XML
+      - name: Auto fix XML
         run: |
           python3 -c '
           import glob
@@ -33,6 +32,8 @@ jobs:
               t = open(p).read().replace(bad, good)
               open(p, "w").write(t)
           '
+
+      - name: Build Debug APK
         run: gradle assembleDebug
 
       - name: Upload APK
@@ -40,4 +41,3 @@ jobs:
         with:
           name: SchoolScheduleWidget
           path: app/build/outputs/apk/debug/*.apk
-
